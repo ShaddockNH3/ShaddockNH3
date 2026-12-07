@@ -1,0 +1,96 @@
+name: Update GitHub Profile Assets
+
+on:
+  schedule:
+    # 每天 UTC 18:00 = 北京时间 02:00 自动刷新统计卡与圣诞贪吃蛇
+    - cron: "0 18 * * *"
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/update-profile.yml"
+      - "scripts/**"
+      - "package.json"
+
+concurrency:
+  group: update-profile-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-publish:
+    name: generate-profile-assets
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 安装 Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: 运行本地脚本测试
+        run: npm test
+
+      - name: 生成圣诞配色贪吃蛇
+        uses: Platane/snk/svg-only@v3
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            dist/snake.svg?color_snake=%23d42426&color_dots=%23eef2f6,%23bbf7d0,%234ade80,%2316a34a,%2314532d
+            dist/snake-dark.svg?palette=github-dark&color_snake=%23ef4444&color_dots=%23161b22,%230e4429,%23006d32,%2326a641,%23facc15
+
+      - name: 注入圣诞主题视觉装饰
+        run: npm run decorate:snake
+
+      - name: 拉取 github-readme-stats 上游代码
+        id: ghs
+        env:
+          GHS_DIR: ${{ runner.temp }}/github-readme-stats
+        run: |
+          set -euo pipefail
+          git clone --depth 1 https://github.com/anuraghazra/github-readme-stats.git "$GHS_DIR"
+          if [ -f "$GHS_DIR/package-lock.json" ]; then
+            echo "lock_hash=$(sha256sum "$GHS_DIR/package-lock.json" | awk '{print $1}')" >> "$GITHUB_OUTPUT"
+          else
+            echo "lock_hash=$(git -C "$GHS_DIR" rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: 缓存上游运行时依赖
+        id: ghs-cache
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/github-readme-stats/node_modules
+          key: ghs-deps-${{ runner.os }}-${{ steps.ghs.outputs.lock_hash }}
+
+      - name: 安装上游运行时依赖
+        if: steps.ghs-cache.outputs.cache-hit != 'true'
+        env:
+          GHS_DIR: ${{ runner.temp }}/github-readme-stats
+        run: |
+          set -euo pipefail
+          if [ -f "$GHS_DIR/package-lock.json" ]; then
+            npm ci --prefix "$GHS_DIR" --omit=dev --ignore-scripts --no-audit --no-fund
+          else
+            npm install --prefix "$GHS_DIR" --omit=dev --ignore-scripts --no-audit --no-fund
+          fi
+
+      - name: 生成静态统计卡
+        env:
+          PAT_1: ${{ secrets.SUMMARY_GITHUB_TOKEN }}
+          TARGET_USER: ${{ github.repository_owner }}
+          GHS_DIR: ${{ runner.temp }}/github-readme-stats
+          OUT_DIR: dist
+        run: npm run generate:stats
+
+      - name: 统一发布到 output 分支
+        uses: crazy-max/ghaction-github-pages@v4
+        with:
+          target_branch: output
+          build_dir: dist
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

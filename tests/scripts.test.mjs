@@ -1,0 +1,78 @@
+import assert from "node:assert/strict";
+import { describe, it } from "node:test";
+import { decorateSnakeSvg } from "../scripts/decorate-snake.mjs";
+import {
+  assertValidSvg,
+  parseSvgViewBox,
+  rewriteSvgViewBox,
+  staticizeStatsSvg,
+} from "../scripts/lib/svg-utils.mjs";
+
+const SAMPLE_STATS_SVG = `<svg width="467" height="195" viewBox="0 0 467 195" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .stagger { opacity: 0; animation: fadeInAnimation 0.3s ease-in-out forwards; }
+    @keyframes rankAnimation { from { stroke-dashoffset: 251.3; } to { stroke-dashoffset: 88.3019; } }
+    @keyframes fadeInAnimation { from { opacity: 0; } to { opacity: 1; } }
+  </style>
+  <circle class="rank-circle" cx="-10" cy="8" r="40" />
+  <g class="stagger" style="animation-delay: 450ms"><text>Commits</text></g>
+</svg>`;
+
+const SAMPLE_SNAKE_SVG = `<svg viewBox="-16 -32 880 192" width="880" height="192" xmlns="http://www.w3.org/2000/svg">
+  <style>.c { fill: #eef2f6; }</style>
+  <rect class="c" x="0" y="0" width="11" height="11" />
+</svg>`;
+
+describe("svg-utils", () => {
+  it("staticizeStatsSvg 剥离动画并固化 rank 终态与可见度", () => {
+    const out = staticizeStatsSvg(SAMPLE_STATS_SVG);
+    assert.doesNotMatch(out, /@keyframes/);
+    assert.doesNotMatch(out, /animation-delay/);
+    assert.match(out, /\.stagger\s*\{\s*opacity:\s*1;\s*\}/);
+    assert.match(
+      out,
+      /<circle class="rank-circle" style="stroke-dashoffset: 88\.3019"/,
+    );
+    assert.match(out, /style=""/);
+    assertValidSvg(out, "test-stats");
+  });
+
+  it("staticizeStatsSvg 在缺失 rankAnimation 时主动报错", () => {
+    const broken = SAMPLE_STATS_SVG.replace(/rankAnimation/, "otherAnim");
+    assert.throws(() => staticizeStatsSvg(broken), /rankAnimation/);
+  });
+
+  it("parseSvgViewBox 与 rewriteSvgViewBox 正确解析并按比例扩展高度", () => {
+    const box = parseSvgViewBox(SAMPLE_SNAKE_SVG);
+    assert.deepEqual(box, { minX: -16, minY: -32, width: 880, height: 192 });
+
+    const rewritten = rewriteSvgViewBox(
+      SAMPLE_SNAKE_SVG,
+      { minX: -16, minY: -48, width: 880, height: 208 },
+      192,
+    );
+    assert.match(rewritten, /viewBox="-16 -48 880 208"/);
+    assert.match(rewritten, /height="208"/);
+  });
+});
+
+describe("decorateSnakeSvg", () => {
+  for (const variant of ["light", "dark"]) {
+    it(`为 ${variant} 主题注入圣诞灯串、圣诞树与飘雪动画`, () => {
+      const decorated = decorateSnakeSvg(SAMPLE_SNAKE_SVG, variant);
+      assertValidSvg(decorated, `snake-${variant}`);
+      assert.match(decorated, /data-xmas-decorated="true"/);
+      assert.match(decorated, /viewBox="-16 -48 880 208"/);
+      assert.match(decorated, /xmas-twinkle/);
+      assert.match(decorated, /xmas-snow-a/);
+      assert.match(decorated, /class="xmas-decorations"/);
+      assert.doesNotMatch(decorated, /var\(--xmas-drop/);
+    });
+  }
+
+  it("具备幂等性，重复调用不会重复注入", () => {
+    const once = decorateSnakeSvg(SAMPLE_SNAKE_SVG, "light");
+    const twice = decorateSnakeSvg(once, "light");
+    assert.equal(once, twice);
+  });
+});

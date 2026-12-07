@@ -1,0 +1,14 @@
+{
+  "name": "shaddocknh3-profile",
+  "private": true,
+  "type": "module",
+  "description": "ShaddockNH3 GitHub Profile 静态统计卡片与圣诞主题贪吃蛇生成脚本",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "generate:stats": "node scripts/generate-stats.mjs",
+    "decorate:snake": "node scripts/decorate-snake.mjs"
+  }
+}

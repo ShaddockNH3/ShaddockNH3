@@ -14,24 +14,24 @@ I'm a passionate learner and developer, always exploring new technologies and bu
 - 📫 How to reach me: shaddock1122@163.com
 
 ---
-### 📊 GitHub Situation
 
-<!-- 卡片由 .github/workflows/profile-cards.yml 每天自动生成并提交，数据源是自己仓库里的 SVG，不依赖任何第三方接口 -->
+## 📊 GitHub Situation
+
+<!-- 统计卡与圣诞贪吃蛇 SVG 均由 .github/workflows/update-profile.yml 每日生成并统一发布至 output 分支 -->
 
 <p align="left">
   <picture>
     <source media="(prefers-color-scheme: dark)"
-      srcset="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/main/profile-summary-card-output/stats/stats-dark.svg" />
+      srcset="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/output/stats-dark.svg" />
     <source media="(prefers-color-scheme: light)"
-      srcset="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/main/profile-summary-card-output/stats/stats-light.svg" />
+      srcset="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/output/stats-light.svg" />
     <img
-      src="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/main/profile-summary-card-output/stats/stats-light.svg"
+      src="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/output/stats-light.svg"
       alt="GitHub Stats"
       width="467"
     />
   </picture>
 </p>
-
 
 <p align="left">
   <picture>
@@ -41,7 +41,7 @@ I'm a passionate learner and developer, always exploring new technologies and bu
       srcset="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/output/snake.svg" />
     <img
       src="https://raw.githubusercontent.com/ShaddockNH3/ShaddockNH3/output/snake.svg"
-      alt="contribution snake"
+      alt="Christmas contribution snake"
     />
   </picture>
 </p>
