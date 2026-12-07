@@ -27,6 +27,9 @@ jobs:
     steps:
       - name: 检出仓库
         uses: actions/checkout@v4
+        with:
+          # 即使 GitHub push 事件排队延迟，也始终检出分支最新提交，避免旧提交覆盖 output
+          ref: ${{ github.ref_name }}
 
       - name: 安装 Node.js
         uses: actions/setup-node@v4
