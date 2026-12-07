@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 使用 github-readme-stats 官方源码渲染静态统计卡（浅色 / 深色），输出至 dist/。
+ * 使用 github-readme-stats 官方源码渲染圣诞主题静态统计卡（浅色 / 深色），输出至 dist/。
  *
  * 环境变量：
  *   GHS_DIR      github-readme-stats 本地路径（默认 .cache/github-readme-stats）
@@ -12,6 +12,7 @@
 import { mkdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { decorateStatsSvg } from "./decorate-stats.mjs";
 import { staticizeStatsSvg } from "./lib/svg-utils.mjs";
 
 const GHS_DIR = process.env.GHS_DIR || ".cache/github-readme-stats";
@@ -28,8 +29,30 @@ if (!USER) {
 }
 
 const CARD_VARIANTS = [
-  { name: "light", theme: "default", file: "stats-light.svg" },
-  { name: "dark", theme: "dracula", file: "stats-dark.svg" },
+  {
+    name: "light",
+    theme: "default",
+    file: "stats-light.svg",
+    colors: {
+      title_color: "c81e1e",
+      icon_color: "15803d",
+      text_color: "334155",
+      ring_color: "dc2626",
+      border_color: "bbf7d0",
+    },
+  },
+  {
+    name: "dark",
+    theme: "dracula",
+    file: "stats-dark.svg",
+    colors: {
+      title_color: "f87171",
+      icon_color: "4ade80",
+      text_color: "e2e8f0",
+      ring_color: "facc15",
+      border_color: "1e4620",
+    },
+  },
 ];
 
 const base = resolve(GHS_DIR);
@@ -41,17 +64,19 @@ const { renderStatsCard } = await importFrom("src/cards/stats.js");
 await mkdir(OUT_DIR, { recursive: true });
 const stats = await fetchStats(USER);
 
-for (const { theme, file } of CARD_VARIANTS) {
+for (const { name, theme, file, colors } of CARD_VARIANTS) {
   const rawSvg = renderStatsCard(stats, {
     show_icons: true,
     rank_icon: "default",
     bg_color: "00000000",
     theme,
+    ...colors,
   });
   const staticSvg = staticizeStatsSvg(rawSvg);
+  const decoratedSvg = decorateStatsSvg(staticSvg, name);
   const outPath = join(OUT_DIR, file);
-  await writeFile(outPath, staticSvg, "utf8");
-  console.log(`已写入 ${outPath}`);
+  await writeFile(outPath, decoratedSvg, "utf8");
+  console.log(`已写入 ${outPath} (${name} 圣诞主题)`);
 }
 
 console.log(

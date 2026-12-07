@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { decorateSnakeSvg } from "../scripts/decorate-snake.mjs";
+import { decorateStatsSvg } from "../scripts/decorate-stats.mjs";
 import {
   assertValidSvg,
   parseSvgViewBox,
@@ -11,11 +12,17 @@ import {
 const SAMPLE_STATS_SVG = `<svg width="467" height="195" viewBox="0 0 467 195" xmlns="http://www.w3.org/2000/svg">
   <style>
     .stagger { opacity: 0; animation: fadeInAnimation 0.3s ease-in-out forwards; }
+    .rank-circle-rim { stroke: #dc2626; fill: none; stroke-width: 6; opacity: 0.2; }
     @keyframes rankAnimation { from { stroke-dashoffset: 251.3; } to { stroke-dashoffset: 88.3019; } }
     @keyframes fadeInAnimation { from { opacity: 0; } to { opacity: 1; } }
   </style>
-  <circle class="rank-circle" cx="-10" cy="8" r="40" />
-  <g class="stagger" style="animation-delay: 450ms"><text>Commits</text></g>
+  <g data-testid="main-card-body" transform="translate(0, 55)">
+    <g data-testid="rank-circle" transform="translate(390.5, 47.5)">
+      <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
+      <circle class="rank-circle" cx="-10" cy="8" r="40" />
+    </g>
+    <g class="stagger" style="animation-delay: 450ms"><text>Commits</text></g>
+  </g>
 </svg>`;
 
 const SAMPLE_SNAKE_SVG = `<svg viewBox="-16 -32 880 192" width="880" height="192" xmlns="http://www.w3.org/2000/svg">
@@ -73,6 +80,30 @@ describe("decorateSnakeSvg", () => {
   it("具备幂等性，重复调用不会重复注入", () => {
     const once = decorateSnakeSvg(SAMPLE_SNAKE_SVG, "light");
     const twice = decorateSnakeSvg(once, "light");
+    assert.equal(once, twice);
+  });
+});
+
+describe("decorateStatsSvg", () => {
+  for (const variant of ["light", "dark"]) {
+    it(`为 ${variant} 统计卡注入圣诞帽、冬青浆果、彩灯、拐杖糖纹与飘雪`, () => {
+      const staticSvg = staticizeStatsSvg(SAMPLE_STATS_SVG);
+      const decorated = decorateStatsSvg(staticSvg, variant);
+      assertValidSvg(decorated, `stats-${variant}`);
+      assert.match(decorated, /data-xmas-decorated="true"/);
+      assert.match(decorated, /class="xmas-santa-hat"/);
+      assert.match(decorated, /translate\(382\.5, 72\.0\)/);
+      assert.match(decorated, /class="xmas-holly"/);
+      assert.match(decorated, /xmas-candy-/);
+      assert.match(decorated, /xmas-twinkle/);
+      assert.match(decorated, /xmas-snow-a/);
+    });
+  }
+
+  it("具备幂等性，重复调用不会重复注入", () => {
+    const staticSvg = staticizeStatsSvg(SAMPLE_STATS_SVG);
+    const once = decorateStatsSvg(staticSvg, "dark");
+    const twice = decorateStatsSvg(once, "dark");
     assert.equal(once, twice);
   });
 });
