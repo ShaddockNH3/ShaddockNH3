@@ -21,7 +21,12 @@ const SAMPLE_STATS_SVG = `<svg width="467" height="195" viewBox="0 0 467 195" xm
       <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
       <circle class="rank-circle" cx="-10" cy="8" r="40" />
     </g>
-    <g class="stagger" style="animation-delay: 450ms"><text>Commits</text></g>
+    <svg x="0" y="0">
+      <g class="stagger" style="animation-delay: 450ms">
+        <svg data-testid="icon" viewBox="0 0 16 16" width="16" height="16"><path d="M0 0h16v16H0z"/></svg>
+        <text>Commits</text>
+      </g>
+    </svg>
   </g>
 </svg>`;
 
@@ -97,6 +102,9 @@ describe("decorateStatsSvg", () => {
       assert.match(decorated, /xmas-candy-/);
       assert.match(decorated, /xmas-twinkle/);
       assert.match(decorated, /xmas-snow-a/);
+      const iconCloseIdx = decorated.indexOf("</svg>");
+      const decoIdx = decorated.indexOf('class="xmas-decorations"');
+      assert.ok(decoIdx > iconCloseIdx, "装饰层必须注入在最外层根 </svg> 前，而非嵌套图标内");
     });
   }
 

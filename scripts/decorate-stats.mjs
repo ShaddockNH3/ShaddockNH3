@@ -5,7 +5,11 @@
  * - 卡片底边拐杖糖细纹点缀 + 轻柔内嵌飘雪
  */
 
-import { assertValidSvg, parseSvgViewBox } from "./lib/svg-utils.mjs";
+import {
+  appendBeforeClosingSvg,
+  assertValidSvg,
+  parseSvgViewBox,
+} from "./lib/svg-utils.mjs";
 import {
   XMAS_PALETTES,
   buildGarland,
@@ -127,7 +131,7 @@ export function decorateStatsSvg(svg, variant = "light") {
     `</g>`;
 
   let out = svg.replace(/<svg\b([^>]*)>/i, '<svg$1 data-xmas-decorated="true">');
-  out = out.replace(/<\/svg>/i, `${decorations}</svg>`);
+  out = appendBeforeClosingSvg(out, decorations);
 
   assertValidSvg(out, "圣诞主题统计卡");
   return out;

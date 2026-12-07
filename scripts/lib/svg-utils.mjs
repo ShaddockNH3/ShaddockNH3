@@ -130,3 +130,18 @@ export function rewriteSvgViewBox(svg, nextBox, prevHeight) {
     return `<svg${updated}>`;
   });
 }
+
+/**
+ * 在最外层根 </svg> 之前插入内容，避免误命中内部嵌套的图标 </svg>。
+ *
+ * @param {string} svg
+ * @param {string} fragment
+ * @returns {string}
+ */
+export function appendBeforeClosingSvg(svg, fragment) {
+  const idx = svg.toLowerCase().lastIndexOf("</svg>");
+  if (idx === -1) {
+    throw new Error("未找到根 </svg> 结束标签");
+  }
+  return `${svg.slice(0, idx)}${fragment}${svg.slice(idx)}`;
+}

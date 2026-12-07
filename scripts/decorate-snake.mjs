@@ -13,6 +13,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
+  appendBeforeClosingSvg,
   assertValidSvg,
   parseSvgViewBox,
   rewriteSvgViewBox,
@@ -82,7 +83,7 @@ export function decorateSnakeSvg(svg, variant = "light") {
     buildSnowflakes(nextBox, palette) +
     `</g>`;
 
-  out = out.replace(/<\/svg>/i, `${decoration}</svg>`);
+  out = appendBeforeClosingSvg(out, decoration);
   assertValidSvg(out, "圣诞主题贪吃蛇");
   return out;
 }
