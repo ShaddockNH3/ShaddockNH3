@@ -1,13 +1,21 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import {
+  decorateSakuraSnakeSvg,
+  decorateSakuraStatsSvg,
+} from "../scripts/decorate-sakura.mjs";
 import { decorateSnakeSvg } from "../scripts/decorate-snake.mjs";
 import { decorateStatsSvg } from "../scripts/decorate-stats.mjs";
+import { buildBannerSvg } from "../scripts/generate-banner.mjs";
+import { buildBubbleSvg } from "../scripts/generate-bubble.mjs";
+import { buildNowBarSvg } from "../scripts/generate-now-bar.mjs";
 import {
   assertValidSvg,
   parseSvgViewBox,
   rewriteSvgViewBox,
   staticizeStatsSvg,
 } from "../scripts/lib/svg-utils.mjs";
+import { resolveProfileTheme } from "../scripts/lib/theme.mjs";
 
 const SAMPLE_STATS_SVG = `<svg width="467" height="195" viewBox="0 0 467 195" xmlns="http://www.w3.org/2000/svg">
   <style>
@@ -68,7 +76,7 @@ describe("svg-utils", () => {
   });
 });
 
-describe("decorateSnakeSvg", () => {
+describe("decorateSnakeSvg (原圣诞脚本)", () => {
   for (const variant of ["light", "dark"]) {
     it(`为 ${variant} 主题注入圣诞灯串、圣诞树与飘雪动画`, () => {
       const decorated = decorateSnakeSvg(SAMPLE_SNAKE_SVG, variant);
@@ -89,7 +97,7 @@ describe("decorateSnakeSvg", () => {
   });
 });
 
-describe("decorateStatsSvg", () => {
+describe("decorateStatsSvg (原圣诞脚本)", () => {
   for (const variant of ["light", "dark"]) {
     it(`为 ${variant} 统计卡注入圣诞帽、冬青浆果、彩灯、拐杖糖纹与飘雪`, () => {
       const staticSvg = staticizeStatsSvg(SAMPLE_STATS_SVG);
@@ -113,5 +121,55 @@ describe("decorateStatsSvg", () => {
     const once = decorateStatsSvg(staticSvg, "dark");
     const twice = decorateStatsSvg(once, "dark");
     assert.equal(once, twice);
+  });
+});
+
+describe("sakura theme & profile SVGs", () => {
+  it("resolveProfileTheme 仅在 12 月默认启用圣诞主题并支持显式覆盖", () => {
+    assert.equal(resolveProfileTheme("", new Date("2026-12-26T00:00:00Z")), "christmas");
+    assert.equal(resolveProfileTheme("", new Date("2026-11-30T15:59:59Z")), "sakura");
+    assert.equal(resolveProfileTheme("", new Date("2026-11-30T16:00:00Z")), "christmas");
+    assert.equal(resolveProfileTheme("", new Date("2027-01-01T00:00:00Z")), "sakura");
+    assert.equal(resolveProfileTheme("sakura", new Date("2026-12-26T00:00:00Z")), "sakura");
+    assert.equal(resolveProfileTheme("christmas", new Date("2026-05-01T00:00:00Z")), "christmas");
+  });
+
+  it("decorateSakuraStatsSvg 与 decorateSakuraSnakeSvg 输出合法且幂等", () => {
+    const staticSvg = staticizeStatsSvg(SAMPLE_STATS_SVG);
+    for (const variant of ["light", "dark"]) {
+      const s1 = decorateSakuraStatsSvg(staticSvg, variant);
+      assertValidSvg(s1, `sakura-stats-${variant}`);
+      assert.match(s1, /data-sakura-decorated="true"/);
+      assert.match(s1, /class="sakura-bow"/);
+      assert.equal(s1, decorateSakuraStatsSvg(s1, variant));
+      assert.ok(s1.indexOf('class="sakura-decorations"') > s1.indexOf("</svg>"));
+
+      const n1 = decorateSakuraSnakeSvg(SAMPLE_SNAKE_SVG, variant);
+      assertValidSvg(n1, `sakura-snake-${variant}`);
+      assert.match(n1, /data-sakura-decorated="true"/);
+      assert.match(n1, /sk-petal-a/);
+      assert.equal(n1, decorateSakuraSnakeSvg(n1, variant));
+    }
+  });
+
+  it("buildBannerSvg / buildBubbleSvg / buildNowBarSvg 输出严格转义的双主题 SVG", () => {
+    const rawAmp = /&(?!(?:amp|lt|gt|quot|apos|#\d+);)/;
+    for (const variant of ["light", "dark"]) {
+      const banner = buildBannerSvg(variant);
+      assertValidSvg(banner, `banner-${variant}`);
+      assert.doesNotMatch(banner, rawAmp);
+      assert.match(banner, /<animate attributeName="d"/);
+
+      for (const lang of ["en", "zh"]) {
+        const bubble = buildBubbleSvg(variant, lang);
+        assertValidSvg(bubble, `bubble-${lang}-${variant}`);
+        assert.match(bubble, /Voyage Evermore, Starlit Dawn/);
+        assert.doesNotMatch(bubble, rawAmp);
+
+        const nowBar = buildNowBarSvg(variant, lang);
+        assertValidSvg(nowBar, `now-bar-${lang}-${variant}`);
+        assert.doesNotMatch(nowBar, rawAmp);
+      }
+    }
   });
 });

@@ -2,13 +2,17 @@
   "name": "shaddocknh3-profile",
   "private": true,
   "type": "module",
-  "description": "ShaddockNH3 GitHub Profile 静态统计卡片与圣诞主题贪吃蛇生成脚本",
+  "description": "ShaddockNH3 GitHub Profile 静态视觉资产（Banner/气泡/统计卡/贪吃蛇）生成脚本",
   "engines": {
     "node": ">=20"
   },
   "scripts": {
     "test": "node --test tests/*.test.mjs",
+    "generate:banner": "node scripts/generate-banner.mjs",
+    "generate:bubble": "node scripts/generate-bubble.mjs",
+    "generate:now-bar": "node scripts/generate-now-bar.mjs",
+    "generate:assets": "npm run generate:banner && npm run generate:bubble && npm run generate:now-bar",
     "generate:stats": "node scripts/generate-stats.mjs",
-    "decorate:snake": "node scripts/decorate-snake.mjs"
+    "decorate:snake": "node scripts/decorate-sakura.mjs"
   }
 }
