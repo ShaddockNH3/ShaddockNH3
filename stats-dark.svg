@@ -1,0 +1,208 @@
+
+      <svg
+        width="467"
+        height="195"
+        viewBox="0 0 467 195"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        role="img"
+        aria-labelledby="descId"
+       data-sakura-decorated="true">
+        <title id="titleId">ShaddockNH3's GitHub Stats, Rank: A-</title>
+        <desc id="descId">Total Stars Earned: 73, Total Commits  (last year) : 634, Total PRs: 107, Total Issues: 2, Contributed to (last year): 6</desc>
+        <style>
+          .header {
+            font: 600 18px 'Segoe UI', Ubuntu, Sans-Serif;
+            fill: #f5c2e7;
+            
+          }
+          @supports(-moz-appearance: auto) {
+            /* Selector detects Firefox */
+            .header { font-size: 15.5px; }
+          }
+          
+    .stat {
+      font: 600 14px 'Segoe UI', Ubuntu, "Helvetica Neue", Sans-Serif; fill: #cdd6f4;
+    }
+    @supports(-moz-appearance: auto) {
+      /* Selector detects Firefox */
+      .stat { font-size:12px; }
+    }
+    .stagger { opacity: 1; }
+    .rank-text {
+      font: 800 24px 'Segoe UI', Ubuntu, Sans-Serif; fill: #cdd6f4;
+      
+    }
+    .rank-percentile-header {
+      font-size: 14px;
+    }
+    .rank-percentile-text {
+      font-size: 16px;
+    }
+    
+    .not_bold { font-weight: 400 }
+    .bold { font-weight: 700 }
+    .icon {
+      fill: #cba6f7;
+      display: block;
+    }
+
+    .rank-circle-rim {
+      stroke: #f5c2e7;
+      fill: none;
+      stroke-width: 6;
+      opacity: 0.2;
+    }
+    .rank-circle {
+      stroke: #f5c2e7;
+      stroke-dasharray: 250;
+      fill: none;
+      stroke-width: 6;
+      stroke-linecap: round;
+      opacity: 0.8;
+      transform-origin: -10px 8px;
+      transform: rotate(-90deg);
+      
+    }
+    
+    
+  
+  
+
+          
+      /* Animations */
+      
+      
+    
+          
+        </style>
+
+        
+
+        <rect
+          data-testid="card-bg"
+          x="0.5"
+          y="0.5"
+          rx="4.5"
+          height="99%"
+          stroke="#313244"
+          width="466"
+          fill="#00000000"
+          stroke-opacity="1"
+        />
+
+        
+      <g
+        data-testid="card-title"
+        transform="translate(25, 35)"
+      >
+        <g transform="translate(0, 0)">
+      <text
+        x="0"
+        y="0"
+        class="header"
+        data-testid="header"
+      >ShaddockNH3's GitHub Stats</text>
+    </g>
+      </g>
+    
+
+        <g
+          data-testid="main-card-body"
+          transform="translate(0, 55)"
+        >
+          
+    <g data-testid="rank-circle"
+          transform="translate(390.5, 47.5)">
+        <circle class="rank-circle-rim" cx="-10" cy="8" r="40" />
+        <circle class="rank-circle" style="stroke-dashoffset: 78.94404360171134" cx="-10" cy="8" r="40" />
+        <g class="rank-text">
+          
+        <text x="-5" y="3" alignment-baseline="central" dominant-baseline="central" text-anchor="middle" data-testid="level-rank-icon">
+          A-
+        </text>
+      
+        </g>
+      </g>
+    <svg x="0" y="0">
+      <g transform="translate(0, 0)">
+    <g class="stagger" style="" transform="translate(25, 0)">
+      
+    <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
+      <path fill-rule="evenodd" d="M8 .25a.75.75 0 01.673.418l1.882 3.815 4.21.612a.75.75 0 01.416 1.279l-3.046 2.97.719 4.192a.75.75 0 01-1.088.791L8 12.347l-3.766 1.98a.75.75 0 01-1.088-.79l.72-4.194L.818 6.374a.75.75 0 01.416-1.28l4.21-.611L7.327.668A.75.75 0 018 .25zm0 2.445L6.615 5.5a.75.75 0 01-.564.41l-3.097.45 2.24 2.184a.75.75 0 01.216.664l-.528 3.084 2.769-1.456a.75.75 0 01.698 0l2.77 1.456-.53-3.084a.75.75 0 01.216-.664l2.24-2.183-3.096-.45a.75.75 0 01-.564-.41L8 2.694v.001z"/>
+    </svg>
+  
+      <text class="stat  bold" x="25" y="12.5">Total Stars Earned:</text>
+      <text
+        class="stat  bold"
+        x="219.01"
+        y="12.5"
+        data-testid="stars"
+      >73</text>
+    </g>
+  </g><g transform="translate(0, 25)">
+    <g class="stagger" style="" transform="translate(25, 0)">
+      
+    <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
+      <path fill-rule="evenodd" d="M1.643 3.143L.427 1.927A.25.25 0 000 2.104V5.75c0 .138.112.25.25.25h3.646a.25.25 0 00.177-.427L2.715 4.215a6.5 6.5 0 11-1.18 4.458.75.75 0 10-1.493.154 8.001 8.001 0 101.6-5.684zM7.75 4a.75.75 0 01.75.75v2.992l2.028.812a.75.75 0 01-.557 1.392l-2.5-1A.75.75 0 017 8.25v-3.5A.75.75 0 017.75 4z"/>
+    </svg>
+  
+      <text class="stat  bold" x="25" y="12.5">Total Commits (last year):</text>
+      <text
+        class="stat  bold"
+        x="219.01"
+        y="12.5"
+        data-testid="commits"
+      >634</text>
+    </g>
+  </g><g transform="translate(0, 50)">
+    <g class="stagger" style="" transform="translate(25, 0)">
+      
+    <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
+      <path fill-rule="evenodd" d="M7.177 3.073L9.573.677A.25.25 0 0110 .854v4.792a.25.25 0 01-.427.177L7.177 3.427a.25.25 0 010-.354zM3.75 2.5a.75.75 0 100 1.5.75.75 0 000-1.5zm-2.25.75a2.25 2.25 0 113 2.122v5.256a2.251 2.251 0 11-1.5 0V5.372A2.25 2.25 0 011.5 3.25zM11 2.5h-1V4h1a1 1 0 011 1v5.628a2.251 2.251 0 101.5 0V5A2.5 2.5 0 0011 2.5zm1 10.25a.75.75 0 111.5 0 .75.75 0 01-1.5 0zM3.75 12a.75.75 0 100 1.5.75.75 0 000-1.5z"/>
+    </svg>
+  
+      <text class="stat  bold" x="25" y="12.5">Total PRs:</text>
+      <text
+        class="stat  bold"
+        x="219.01"
+        y="12.5"
+        data-testid="prs"
+      >107</text>
+    </g>
+  </g><g transform="translate(0, 75)">
+    <g class="stagger" style="" transform="translate(25, 0)">
+      
+    <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
+      <path fill-rule="evenodd" d="M8 1.5a6.5 6.5 0 100 13 6.5 6.5 0 000-13zM0 8a8 8 0 1116 0A8 8 0 010 8zm9 3a1 1 0 11-2 0 1 1 0 012 0zm-.25-6.25a.75.75 0 00-1.5 0v3.5a.75.75 0 001.5 0v-3.5z"/>
+    </svg>
+  
+      <text class="stat  bold" x="25" y="12.5">Total Issues:</text>
+      <text
+        class="stat  bold"
+        x="219.01"
+        y="12.5"
+        data-testid="issues"
+      >2</text>
+    </g>
+  </g><g transform="translate(0, 100)">
+    <g class="stagger" style="" transform="translate(25, 0)">
+      
+    <svg data-testid="icon" class="icon" viewBox="0 0 16 16" version="1.1" width="16" height="16">
+      <path fill-rule="evenodd" d="M2 2.5A2.5 2.5 0 014.5 0h8.75a.75.75 0 01.75.75v12.5a.75.75 0 01-.75.75h-2.5a.75.75 0 110-1.5h1.75v-2h-8a1 1 0 00-.714 1.7.75.75 0 01-1.072 1.05A2.495 2.495 0 012 11.5v-9zm10.5-1V9h-8c-.356 0-.694.074-1 .208V2.5a1 1 0 011-1h8zM5 12.25v3.25a.25.25 0 00.4.2l1.45-1.087a.25.25 0 01.3 0L8.6 15.7a.25.25 0 00.4-.2v-3.25a.25.25 0 00-.25-.25h-3.5a.25.25 0 00-.25.25z"/>
+    </svg>
+  
+      <text class="stat  bold" x="25" y="12.5">Contributed to (last year):</text>
+      <text
+        class="stat  bold"
+        x="219.01"
+        y="12.5"
+        data-testid="contribs"
+      >6</text>
+    </g>
+  </g>
+    </svg>
+  
+        </g>
+      <defs><clipPath id="sakura-stats-clip-dark"><rect x="1" y="1" rx="4.5" width="465" height="193"/></clipPath></defs><style>.rank-circle-rim{stroke:#f2cdcd;opacity:0.24}.sk-star-0{animation:sk-twinkle 3.2s ease-in-out 0s infinite}.sk-star-1{animation:sk-twinkle 3.2s ease-in-out 1.1s infinite}.sk-star-2{animation:sk-twinkle 3.2s ease-in-out 2.2s infinite}@keyframes sk-twinkle{0%,100%{opacity:0.95}50%{opacity:0.28}}@keyframes sk-petal-a{0%{transform:translate(0,0) rotate(0deg)}50%{transform:translate(9px,105.5px) rotate(120deg)}100%{transform:translate(-4px,211px) rotate(240deg)}}@keyframes sk-petal-b{0%{transform:translate(0,0) rotate(15deg)}50%{transform:translate(-8px,105.5px) rotate(-105deg)}100%{transform:translate(5px,211px) rotate(-225deg)}}</style><g class="sakura-decorations" clip-path="url(#sakura-stats-clip-dark)" aria-hidden="true"><path d="M18.0 6 Q221.5 11 425.0 6" fill="none" stroke="#f2cdcd" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/><path class="sk-star-0" transform="translate(18.0, 6.0)" d="M0,-4.2 Q1.18,-1.18 4.2,0 Q1.18,1.18 0,4.2 Q-1.18,1.18 -4.2,0 Q-1.18,-1.18 0,-4.2 Z" fill="#cba6f7"/><path class="sk-star-1" transform="translate(85.8, 7.4)" d="M0,-2.8 Q0.78,-0.78 2.8,0 Q0.78,0.78 0,2.8 Q-0.78,0.78 -2.8,0 Q-0.78,-0.78 0,-2.8 Z" fill="#f5c2e7"/><path class="sk-star-2" transform="translate(153.7, 8.2)" d="M0,-4.2 Q1.18,-1.18 4.2,0 Q1.18,1.18 0,4.2 Q-1.18,1.18 -4.2,0 Q-1.18,-1.18 0,-4.2 Z" fill="#f9e2af"/><path class="sk-star-0" transform="translate(221.5, 8.5)" d="M0,-2.8 Q0.78,-0.78 2.8,0 Q0.78,0.78 0,2.8 Q-0.78,0.78 -2.8,0 Q-0.78,-0.78 0,-2.8 Z" fill="#cba6f7"/><path class="sk-star-1" transform="translate(289.3, 8.2)" d="M0,-4.2 Q1.18,-1.18 4.2,0 Q1.18,1.18 0,4.2 Q-1.18,1.18 -4.2,0 Q-1.18,-1.18 0,-4.2 Z" fill="#f5c2e7"/><path class="sk-star-2" transform="translate(357.2, 7.4)" d="M0,-2.8 Q0.78,-0.78 2.8,0 Q0.78,0.78 0,2.8 Q-0.78,0.78 -2.8,0 Q-0.78,-0.78 0,-2.8 Z" fill="#f9e2af"/><path class="sk-star-0" transform="translate(425.0, 6.0)" d="M0,-4.2 Q1.18,-1.18 4.2,0 Q1.18,1.18 0,4.2 Q-1.18,1.18 -4.2,0 Q-1.18,-1.18 0,-4.2 Z" fill="#cba6f7"/><g transform="translate(445.0, 21.0) scale(0.9)"><path transform="rotate(0)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(72)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(144)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(216)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(288)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><circle cx="0" cy="0" r="1.9" fill="#f9e2af" opacity="0.9"/></g><g class="sakura-bow" transform="translate(384.5, 69.0) rotate(14)"><path d="M-2,1 L-7,10 L-2.5,8 L0,11 L1,1 Z" fill="#f2cdcd" opacity="0.88"/><path d="M2,1 L7,10 L2.5,8 L0,11 L-1,1 Z" fill="#f5c2e7" opacity="0.88"/><path d="M0,0 C-5,-7 -13,-6 -12,0 C-11,5 -5,4 0,0 Z" fill="#f2cdcd"/><path d="M0,0 C5,-7 13,-6 12,0 C11,5 5,4 0,0 Z" fill="#f5c2e7"/><ellipse cx="0" cy="0" rx="2.6" ry="2.2" fill="#f5e0dc" stroke="#f5c2e7" stroke-width="0.9"/></g><g transform="translate(351.7, 139.3) scale(0.78)"><path transform="rotate(0)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(72)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(144)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(216)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><path transform="rotate(288)" d="M0,-1.8 C2.4,-2.4 3.4,-6.8 0,-8.2 C-3.4,-6.8 -2.4,-2.4 0,-1.8 Z" fill="#f2cdcd"/><circle cx="0" cy="0" r="1.9" fill="#f9e2af" opacity="0.9"/></g><rect x="1" y="192" width="465" height="2.4" fill="#f2cdcd" opacity="0.42"/><g transform="translate(101.2, -8)" opacity="0.25"><g style="animation: sk-petal-a 8.5s linear 0s infinite"><path transform="scale(0.75)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#f5c2e7"/></g></g><g transform="translate(285.1, -8)" opacity="0.34"><g style="animation: sk-petal-b 9.6s linear -6.65s infinite"><path transform="scale(0.91)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#f2cdcd"/></g></g><g transform="translate(33.9, -8)" opacity="0.44"><g style="animation: sk-petal-a 10.7s linear -3.8s infinite"><path transform="scale(1.07)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#cba6f7"/></g></g><g transform="translate(217.8, -8)" opacity="0.25"><g style="animation: sk-petal-b 11.8s linear -0.95s infinite"><path transform="scale(1.23)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#f5c2e7"/></g></g><g transform="translate(401.7, -8)" opacity="0.34"><g style="animation: sk-petal-a 12.9s linear -7.6s infinite"><path transform="scale(0.75)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#f2cdcd"/></g></g><g transform="translate(150.5, -8)" opacity="0.44"><g style="animation: sk-petal-b 14s linear -4.75s infinite"><path transform="scale(0.91)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#cba6f7"/></g></g><g transform="translate(334.4, -8)" opacity="0.25"><g style="animation: sk-petal-a 8.5s linear -1.9s infinite"><path transform="scale(1.07)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#f5c2e7"/></g></g><g transform="translate(83.3, -8)" opacity="0.34"><g style="animation: sk-petal-b 9.6s linear -8.55s infinite"><path transform="scale(1.23)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#f2cdcd"/></g></g><g transform="translate(267.1, -8)" opacity="0.44"><g style="animation: sk-petal-a 10.7s linear -5.7s infinite"><path transform="scale(0.75)" d="M0,-4.2 C3.1,-3.8 3.6,0.4 0,3.8 C-3.6,0.4 -3.1,-3.8 0,-4.2 Z" fill="#cba6f7"/></g></g></g></svg>
+    
